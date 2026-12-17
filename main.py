@@ -15,6 +15,8 @@ def validate(line: str) -> str:
     assert len(words) == 3, f"alert must be exactly three words, got {len(words)}: {words}"
     reason = line[line.index("(") + 1 : -1].strip()
     assert reason, "parenthetical reason must not be empty"
+    assert "(" not in reason and ")" not in reason, "only one parenthetical allowed"
+    assert line == line.strip(), "no leading/trailing whitespace"
     return line
 
 
